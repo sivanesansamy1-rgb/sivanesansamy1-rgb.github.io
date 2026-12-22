@@ -10,6 +10,19 @@ let API_URL = isLocalHost ? LOCAL_API : PROD_API;
 let FALLBACK_API_URL = isLocalHost ? PROD_API : LOCAL_API;
 let token = sessionStorage.getItem('adminToken');
 
+function resolveAdminImageUrl(imagePath) {
+    if (!imagePath) return '';
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+    }
+    if (imagePath.startsWith('/api/') || imagePath.startsWith('api/')) {
+        const origin = API_URL.replace(/\/api\/?$/, '');
+        const normalized = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
+        return `${origin}${normalized}`;
+    }
+    return `/${imagePath.replace(/^\/+/, '')}`;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     checkAuth();
 
@@ -852,7 +865,7 @@ async function loadProjects() {
             tbody.innerHTML = '';
             projects.forEach(p => {
                 const tr = document.createElement('tr');
-                const imgSrc = p.image ? (p.image.startsWith('http') ? p.image : `/${p.image}`) : '';
+                const imgSrc = resolveAdminImageUrl(p.image);
                 tr.innerHTML = `
                     <td>
                         ${imgSrc ? `<img src="${imgSrc}" class="table-img-thumb" alt="${p.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="table-img-placeholder" style="display:none;"><i class="fa-solid fa-image"></i></div>` : `<div class="table-img-placeholder"><i class="fa-solid fa-image"></i></div>`}
@@ -1014,7 +1027,7 @@ window.editProject = async (id) => {
                 currentProjectExistingImageUrl = p.image;
                 currentProjectImageFile = null;
                 setProjectImagePreview(
-                    p.image.startsWith('http') ? p.image : `/${p.image}`,
+                    resolveAdminImageUrl(p.image),
                     'Current Image',
                     `Current: ${p.image.split('/').pop()}`,
                     false

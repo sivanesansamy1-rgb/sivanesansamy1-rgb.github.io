@@ -8,6 +8,7 @@ const Certification = require('../models/Certification');
 const Profile = require('../models/Profile');
 const Education = require('../models/Education');
 const Resume = require('../models/Resume');
+const ProjectImage = require('../models/ProjectImage');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
@@ -26,18 +27,10 @@ const uploadResume = multer({
     }
 });
 
-// Configure Multer for project images
-const projectImageStorage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, path.join(__dirname, '../../assets/projects'));
-    },
-    filename: function (req, file, cb) {
-        cb(null, Date.now() + '-' + file.originalname);
-    }
-});
-
+// Configure Multer for project images (memory storage to persist in MongoDB)
 const uploadProjectImage = multer({
-    storage: projectImageStorage,
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
     fileFilter: function (req, file, cb) {
         if (file.mimetype.startsWith('image/')) {
             cb(null, true);
@@ -273,14 +266,40 @@ router.get('/resume/info', async (req, res) => {
     }
 });
 
-router.post('/upload/project-image', protect, uploadProjectImage.single('image'), (req, res) => {
+router.post('/upload/project-image', protect, uploadProjectImage.single('image'), async (req, res) => {
     try {
         if (!req.file) {
             return res.status(400).json({ message: 'No image uploaded' });
         }
-        res.status(200).json({ imageUrl: 'assets/projects/' + req.file.filename });
+        const imageDoc = await ProjectImage.create({
+            filename: req.file.originalname || 'project-image.png',
+            contentType: req.file.mimetype || 'image/png',
+            data: req.file.buffer,
+            size: req.file.size
+        });
+        res.status(200).json({ imageUrl: `/api/project-image/${imageDoc._id}` });
     } catch (error) {
+        console.error('Project image upload error:', error);
         res.status(500).json({ message: 'Server error during image upload' });
+    }
+});
+
+// Serve project image from MongoDB
+router.get('/project-image/:id', async (req, res) => {
+    try {
+        const imageDoc = await ProjectImage.findById(req.params.id);
+        if (!imageDoc || !imageDoc.data) {
+            return res.status(404).send('Image not found');
+        }
+        res.setHeader('Content-Type', imageDoc.contentType || 'image/png');
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        return res.send(imageDoc.data);
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return res.status(404).send('Image not found');
+        }
+        console.error('Error serving project image:', error);
+        res.status(500).send('Server error retrieving image');
     }
 });
 

@@ -445,6 +445,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalLiveBtn = document.getElementById('modal-live-btn');
     const modalGithubBtn = document.getElementById('modal-github-btn');
 
+    const isLocalHostEnv = window.location.hostname === 'localhost' ||
+                           window.location.hostname === '127.0.0.1' ||
+                           window.location.protocol === 'file:' ||
+                           !window.location.hostname;
+    const BACKEND_ORIGIN = isLocalHostEnv
+        ? 'http://localhost:5000'
+        : 'https://portfolio-backend-51pc.onrender.com';
+
+    function resolveProjectImageUrl(imagePath) {
+        if (!imagePath) return '';
+        if (imagePath.startsWith('/api/') || imagePath.startsWith('api/')) {
+            const normalized = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
+            return `${BACKEND_ORIGIN}${normalized}`;
+        }
+        return imagePath;
+    }
+
     function renderProjects(filter = 'all') {
         if (!projectsContainer) return;
 
@@ -466,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             card.innerHTML = `
                 <div class="project-img-wrapper">
-                    <img src="${project.image}" alt="${project.title}" class="project-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-image');">
+                    <img src="${resolveProjectImageUrl(project.image)}" alt="${project.title}" class="project-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-image');">
                     <div class="project-overlay"></div>
                 </div>
                 <div class="project-content">
@@ -508,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function openModal(project) {
         if (!modalOverlay) return;
 
-        modalImg.src = project.image;
+        modalImg.src = resolveProjectImageUrl(project.image);
         modalImg.style.display = 'block';
         modalImg.parentElement.classList.remove('no-image');
 
@@ -650,13 +667,7 @@ document.addEventListener('DOMContentLoaded', () => {
        12.7. Backend Integration (Dynamic Fetching)
     ========================================= */
     async function fetchBackendData() {
-        const isLocalHost = window.location.hostname === 'localhost' || 
-                            window.location.hostname === '127.0.0.1' || 
-                            window.location.protocol === 'file:' || 
-                            !window.location.hostname;
-        const API_URL = isLocalHost
-            ? 'http://localhost:5000/api'
-            : 'https://portfolio-backend-51pc.onrender.com/api';
+        const API_URL = `${BACKEND_ORIGIN}/api`;
 
         try {
             // Fetch Profile
