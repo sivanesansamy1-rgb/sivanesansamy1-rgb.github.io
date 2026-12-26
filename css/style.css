@@ -4,30 +4,36 @@
 :root,
 [data-theme="dark"] {
     /* Default Dark Theme */
-    --bg-main: #0B0F19; /* Deep navy */
-    --bg-surface: #111827; /* Dark surfaces */
+    --bg-main: #0B0F19;
+    /* Deep navy */
+    --bg-surface: #111827;
+    /* Dark surfaces */
     --bg-glass: rgb(17 24 39 / 70%);
-    --text-primary: #F3F4F6; /* Light text */
+    --text-primary: #F3F4F6;
+    /* Light text */
     --text-secondary: #9CA3AF;
     --border-color: rgb(255 255 255 / 10%);
-    
+
     /* Accents */
-    --accent-blue: #3B82F6; /* Electric blue */
-    --accent-purple: #8B5CF6; /* Purple */
-    --accent-cyan: #06B6D4; /* Cyan */
-    
+    --accent-blue: #3B82F6;
+    /* Electric blue */
+    --accent-purple: #8B5CF6;
+    /* Purple */
+    --accent-cyan: #06B6D4;
+    /* Cyan */
+
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
     --gradient-glow: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-    
+
     /* Typography */
     --font-main: 'Outfit', sans-serif;
-    
+
     /* Spacing & Layout */
     --nav-height: 90px;
     --nav-height-scrolled: 70px;
     --container-max: 1280px;
-    
+
     /* Transitions */
     --transition-fast: 0.2s ease;
     --transition-normal: 0.3s ease;
@@ -35,18 +41,23 @@
 }
 
 [data-theme="light"] {
-    --bg-main: #F9FAFB; /* Light bg */
-    --bg-surface: #FFF; /* White surfaces */
+    --bg-main: #F9FAFB;
+    /* Light bg */
+    --bg-surface: #FFF;
+    /* White surfaces */
     --bg-glass: rgb(255 255 255 / 80%);
-    --text-primary: #111827; /* Dark text */
+    --text-primary: #111827;
+    /* Dark text */
     --text-secondary: #4B5563;
     --border-color: rgb(0 0 0 / 10%);
-    
+
     /* Change light blue accents to a premium indigo/violet */
-    --accent-cyan: #6366F1; /* Indigo */
+    --accent-cyan: #6366F1;
+    /* Indigo */
     --accent-blue: #6366F1;
-    --accent-purple: #4F46E5; /* Deeper indigo for gradient */
-    
+    --accent-purple: #4F46E5;
+    /* Deeper indigo for gradient */
+
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
 }
@@ -120,7 +131,8 @@ img {
 /* =========================================
    Custom Cursor
 ========================================= */
-.cursor-dot, .cursor-outline {
+.cursor-dot,
+.cursor-outline {
     position: fixed;
     top: 0;
     left: 0;
@@ -144,8 +156,11 @@ img {
 }
 
 /* Hide on mobile viewports & touch devices */
-@media (width <= 768px), (hover: none) and (pointer: coarse) {
-    .cursor-dot, .cursor-outline {
+@media (width <=768px),
+(hover: none) and (pointer: coarse) {
+
+    .cursor-dot,
+    .cursor-outline {
         display: none !important;
         opacity: 0 !important;
         visibility: hidden !important;
@@ -206,13 +221,16 @@ img {
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* =========================================
    Background Elements
 ========================================= */
-.bg-gradient-1, .bg-gradient-2 {
+.bg-gradient-1,
+.bg-gradient-2 {
     position: absolute;
     border-radius: 50%;
     filter: blur(150px);
@@ -297,7 +315,8 @@ img {
     position: relative;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
     color: var(--text-primary);
 }
 
@@ -312,7 +331,8 @@ img {
     transition: width var(--transition-fast);
 }
 
-.nav-link:hover::after, .nav-link.active::after {
+.nav-link:hover::after,
+.nav-link.active::after {
     width: 100%;
 }
 
@@ -486,7 +506,9 @@ img {
 }
 
 @keyframes blink {
-    50% { opacity: 0; }
+    50% {
+        opacity: 0;
+    }
 }
 
 .hero-intro {
@@ -556,8 +578,15 @@ img {
 }
 
 @keyframes pulse {
-    0% { opacity: 0.45; transform: scale(0.95); }
-    100% { opacity: 0.85; transform: scale(1.05); }
+    0% {
+        opacity: 0.45;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 0.85;
+        transform: scale(1.05);
+    }
 }
 
 .profile-image-container {
@@ -615,16 +644,52 @@ img {
     box-shadow: 0 10px 25px rgb(0 0 0 / 20%);
 }
 
-.floating-1 { top: 10%; left: -5%; animation-delay: 0s; }
-.floating-2 { top: 30%; right: -10%; animation-delay: 1s; }
-.floating-3 { bottom: 20%; left: -10%; animation-delay: 2s; }
-.floating-4 { bottom: 5%; right: 10%; animation-delay: 3s; }
-.floating-5 { top: -5%; right: 20%; animation-delay: 4s; }
-.floating-6 { bottom: -10%; left: 30%; animation-delay: 5s; }
+.floating-1 {
+    top: 10%;
+    left: -5%;
+    animation-delay: 0s;
+}
+
+.floating-2 {
+    top: 30%;
+    right: -10%;
+    animation-delay: 1s;
+}
+
+.floating-3 {
+    bottom: 20%;
+    left: -10%;
+    animation-delay: 2s;
+}
+
+.floating-4 {
+    bottom: 5%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+.floating-5 {
+    top: -5%;
+    right: 20%;
+    animation-delay: 4s;
+}
+
+.floating-6 {
+    bottom: -10%;
+    left: 30%;
+    animation-delay: 5s;
+}
 
 @keyframes float-icon {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 /* Scroll Indicator */
@@ -658,8 +723,15 @@ img {
 }
 
 @keyframes scroll-wheel {
-    0% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(15px); opacity: 0; }
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(15px);
+        opacity: 0;
+    }
 }
 
 .scroll-text {
@@ -1012,7 +1084,8 @@ img {
 .skill-bar-fill {
     height: 100%;
     background: var(--gradient-primary);
-    width: 0; /* Starts at 0 for animation */
+    width: 0;
+    /* Starts at 0 for animation */
     border-radius: 4px;
     transition: width 1.5s cubic-bezier(0.1, 0.5, 0.2, 1);
 }
@@ -1061,7 +1134,8 @@ img {
 
 .circle-fill {
     fill: none;
-    stroke: url("#gradient"); /* We'll use CSS stroke directly for simplicity */
+    stroke: url("#gradient");
+    /* We'll use CSS stroke directly for simplicity */
     stroke: var(--accent-blue);
     stroke-width: 8;
     stroke-linecap: round;
@@ -1069,12 +1143,29 @@ img {
 }
 
 /* Individual circular colors */
-.circular-item:nth-child(1) .circle-fill { stroke: #E34F26; }
-.circular-item:nth-child(2) .circle-fill { stroke: #1572B6; }
-.circular-item:nth-child(3) .circle-fill { stroke: #F7DF1E; }
-.circular-item:nth-child(4) .circle-fill { stroke: #393; }
-.circular-item:nth-child(5) .circle-fill { stroke: #47A248; }
-.circular-item:nth-child(6) .circle-fill { stroke: #3776AB; }
+.circular-item:nth-child(1) .circle-fill {
+    stroke: #E34F26;
+}
+
+.circular-item:nth-child(2) .circle-fill {
+    stroke: #1572B6;
+}
+
+.circular-item:nth-child(3) .circle-fill {
+    stroke: #F7DF1E;
+}
+
+.circular-item:nth-child(4) .circle-fill {
+    stroke: #393;
+}
+
+.circular-item:nth-child(5) .circle-fill {
+    stroke: #47A248;
+}
+
+.circular-item:nth-child(6) .circle-fill {
+    stroke: #3776AB;
+}
 
 .circular-inner {
     position: absolute;
@@ -1127,7 +1218,8 @@ img {
     backdrop-filter: blur(5px);
 }
 
-.filter-btn:hover, .filter-btn.active {
+.filter-btn:hover,
+.filter-btn.active {
     background: var(--gradient-primary);
     color: white;
     border-color: transparent;
@@ -1634,7 +1726,8 @@ img {
     font-size: 0.9rem;
 }
 
-.edu-status, .edu-year {
+.edu-status,
+.edu-year {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -1645,7 +1738,8 @@ img {
     border: 1px solid var(--border-color);
 }
 
-.edu-status i, .edu-year i {
+.edu-status i,
+.edu-year i {
     color: var(--accent-blue);
 }
 
@@ -1886,8 +1980,15 @@ img {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =========================================
@@ -2108,7 +2209,7 @@ img {
 ========================================= */
 
 /* Large Tablets & Desktops (max-width: 1200px) */
-@media (width <= 1200px) {
+@media (width <=1200px) {
     .nav-container {
         padding: 0 1.5rem;
     }
@@ -2128,7 +2229,7 @@ img {
 }
 
 /* Tablets (max-width: 1024px) */
-@media (width <= 1024px) {
+@media (width <=1024px) {
     .hero-container {
         gap: 2rem;
     }
@@ -2178,7 +2279,8 @@ img {
 }
 
 /* Mobile Devices & Portrait Tablets (max-width: 768px) */
-@media (width <= 768px) {
+@media (width <=768px) {
+
     /* Navbar & Mobile Navigation Drawer */
     .navbar {
         height: 70px;
@@ -2207,7 +2309,8 @@ img {
     }
 
     .resume-btn {
-        display: none; /* Accessible inside mobile drawer */
+        display: none;
+        /* Accessible inside mobile drawer */
     }
 
     .hamburger {
@@ -2320,7 +2423,7 @@ img {
 
     .nav-link:hover,
     .nav-link.active {
-        background: rgb(59 130 246 / 12%);
+        background: var(--accent-soft);
         color: var(--accent-cyan);
     }
 
@@ -2516,12 +2619,35 @@ img {
     }
 
     /* Safely positioned halo tech icons that never clip */
-    .floating-1 { top: 5px; left: -8px; }
-    .floating-2 { top: 25%; right: -8px; }
-    .floating-3 { bottom: 25%; left: -8px; }
-    .floating-4 { bottom: 5px; right: -5px; }
-    .floating-5 { top: -12px; right: 26%; }
-    .floating-6 { bottom: -12px; left: 26%; }
+    .floating-1 {
+        top: 5px;
+        left: -8px;
+    }
+
+    .floating-2 {
+        top: 25%;
+        right: -8px;
+    }
+
+    .floating-3 {
+        bottom: 25%;
+        left: -8px;
+    }
+
+    .floating-4 {
+        bottom: 5px;
+        right: -5px;
+    }
+
+    .floating-5 {
+        top: -12px;
+        right: 26%;
+    }
+
+    .floating-6 {
+        bottom: -12px;
+        left: 26%;
+    }
 
     .scroll-indicator {
         display: none;
@@ -3025,7 +3151,7 @@ img {
 }
 
 /* Compact Smartphones (max-width: 480px) */
-@media (width <= 480px) {
+@media (width <=480px) {
     .section-container {
         padding: 0 1rem;
     }
@@ -3052,12 +3178,35 @@ img {
         gap: 0.75rem;
     }
 
-    .floating-1 { top: 0; left: -6px; }
-    .floating-2 { top: 25%; right: -6px; }
-    .floating-3 { bottom: 25%; left: -6px; }
-    .floating-4 { bottom: 0; right: -4px; }
-    .floating-5 { top: -10px; right: 24%; }
-    .floating-6 { bottom: -10px; left: 24%; }
+    .floating-1 {
+        top: 0;
+        left: -6px;
+    }
+
+    .floating-2 {
+        top: 25%;
+        right: -6px;
+    }
+
+    .floating-3 {
+        bottom: 25%;
+        left: -6px;
+    }
+
+    .floating-4 {
+        bottom: 0;
+        right: -4px;
+    }
+
+    .floating-5 {
+        top: -10px;
+        right: 24%;
+    }
+
+    .floating-6 {
+        bottom: -10px;
+        left: 24%;
+    }
 
     .circular-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -3070,7 +3219,7 @@ img {
 }
 
 /* Extra Small Devices (max-width: 360px) */
-@media (width <= 360px) {
+@media (width <=360px) {
     .hero-buttons {
         flex-direction: column;
         width: 100%;

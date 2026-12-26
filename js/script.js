@@ -446,9 +446,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalGithubBtn = document.getElementById('modal-github-btn');
 
     const isLocalHostEnv = window.location.hostname === 'localhost' ||
-                           window.location.hostname === '127.0.0.1' ||
-                           window.location.protocol === 'file:' ||
-                           !window.location.hostname;
+        window.location.hostname === '127.0.0.1' ||
+        window.location.protocol === 'file:' ||
+        !window.location.hostname;
     const BACKEND_ORIGIN = isLocalHostEnv
         ? 'http://localhost:5000'
         : 'https://portfolio-backend-51pc.onrender.com';
@@ -634,7 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
         educationData.forEach(edu => {
             const eduCard = document.createElement('div');
             eduCard.classList.add('education-card', 'reveal-scale');
-            
+
             let courseworkHTML = '';
             if (edu.coursework) {
                 courseworkHTML = `<p class="edu-coursework"><strong>Relevant Coursework:</strong> ${edu.coursework}</p>`;
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
             educationContainer.appendChild(eduCard);
-            
+
             if (typeof revealObserver !== 'undefined') {
                 revealObserver.observe(eduCard);
             }
@@ -666,6 +666,72 @@ document.addEventListener('DOMContentLoaded', () => {
     /* =========================================
        12.7. Backend Integration (Dynamic Fetching)
     ========================================= */
+    function renderSkills(skills) {
+        const skillsGroup = document.querySelector('#skills .skills-linear-group');
+        if (!skillsGroup) return;
+
+        // Group skills by category (fields from backend/models/Skill.js: category, name, percentage)
+        const grouped = {};
+        skills.forEach(s => {
+            const cat = s.category || 'Other';
+            if (!grouped[cat]) grouped[cat] = [];
+            grouped[cat].push(s);
+        });
+
+        skillsGroup.innerHTML = Object.entries(grouped).map(([category, items]) => `
+            <div class="skill-category">
+                <h3 class="skill-category-title">${category}</h3>
+                ${items.map(item => `
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">${item.name}</span>
+                            <span class="skill-percentage">${item.percentage}%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="${item.percentage}%"></div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `).join('');
+
+        // Apply bar widths immediately if skills section was already revealed, or re-observe
+        const skillsSection = document.getElementById('skills');
+        if (skillsSection) {
+            skillsObserver.observe(skillsSection);
+        }
+        skillsGroup.querySelectorAll('.skill-bar-fill').forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width');
+        });
+    }
+
+    function renderExperience(experiences) {
+        const timeline = document.querySelector('#experience .timeline');
+        if (!timeline) return;
+
+        timeline.innerHTML = '';
+        experiences.forEach((exp, index) => {
+            const item = document.createElement('div');
+            const sideClass = index % 2 === 0 ? 'reveal-left' : 'reveal-right';
+            item.classList.add('timeline-item', sideClass);
+
+            const modeHTML = exp.mode ? ` <span class="timeline-mode">(${exp.mode})</span>` : '';
+            item.innerHTML = `
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">${exp.date}</div>
+                    <h3 class="timeline-title">${exp.title}</h3>
+                    <h4 class="timeline-org">${exp.organization}${modeHTML}</h4>
+                    <p class="timeline-desc">${exp.description}</p>
+                </div>
+            `;
+            timeline.appendChild(item);
+
+            if (typeof revealObserver !== 'undefined') {
+                revealObserver.observe(item);
+            }
+        });
+    }
     async function fetchBackendData() {
         const API_URL = `${BACKEND_ORIGIN}/api`;
 
@@ -794,6 +860,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (edus.length > 0) {
                     educationData = edus;
                     renderEducation();
+                }
+            }
+            // Fetch Skills
+            const skillsRes = await fetch(`${API_URL}/skills`);
+            if (skillsRes.ok) {
+                const skills = await skillsRes.json();
+                if (skills.length > 0) {
+                    renderSkills(skills);
+                }
+            }
+
+            // Fetch Experience
+            const expRes = await fetch(`${API_URL}/experience`);
+            if (expRes.ok) {
+                const exps = await expRes.json();
+                if (exps.length > 0) {
+                    renderExperience(exps);
                 }
             }
         } catch (error) {

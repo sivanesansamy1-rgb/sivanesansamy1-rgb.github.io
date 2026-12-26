@@ -74,7 +74,7 @@ body {
 }
 
 .nav-item:hover, .nav-item.active {
-    background: rgba(0, 198, 255, 0.1);
+    background: var(--accent-soft);
     color: var(--accent-cyan);
     border-right: 3px solid var(--accent-cyan);
 }
@@ -243,11 +243,25 @@ body {
 }
 
 @media (max-width: 768px) {
+    .login-container {
+        padding: 1rem;
+        height: auto;
+        min-height: 100vh;
+    }
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+    .dashboard-container {
+        height: auto;
+        min-height: 100vh;
+    }
     .sidebar {
         position: fixed;
+        top: 0;
         left: -250px;
         height: 100%;
-        z-index: 100;
+        z-index: 1000;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
     }
     .sidebar.active {
         left: 0;
@@ -255,8 +269,37 @@ body {
     .mobile-menu-btn {
         display: block;
     }
+    .top-header {
+        padding: 1rem 1.25rem;
+        flex-wrap: wrap;
+    }
+    .content-area {
+        padding: 1.25rem 1rem;
+    }
     .stats-cards {
         flex-direction: column;
+        gap: 1rem;
+    }
+    .stat-card {
+        padding: 1.25rem;
+    }
+    .admin-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+    .admin-form {
+        padding: 1.25rem;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .admin-modal-content {
+        padding: 1.25rem;
+        width: 95%;
     }
 }
 
