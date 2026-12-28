@@ -369,50 +369,50 @@ document.addEventListener('DOMContentLoaded', () => {
     ========================================= */
     let projectsData = [
         {
-            title: "Personal Portfolio Website",
+            title: "Personal Portfolio ",
             category: "Web Development",
             filterId: "web-development",
-            description: "A modern responsive portfolio website showcasing my skills, projects, and professional journey.",
-            technologies: ["HTML", "CSS", "JavaScript"],
+            description: "A modern, fully responsive personal portfolio website built to showcase my skills, projects, experience, and educational background. The application features a dynamic frontend interface and a Node.js/Express backend API for data management.",
+            technologies: ["HTML", "CSS", "JavaScript", "Mongo DB"],
             image: "assets/projects/portfolio.jpg",
-            liveLink: "#",
-            githubLink: "#"
+            liveLink: "https://sivanesan.me",
+            githubLink: "https://github.com/sivanesansamy1-rgb/sivanesansamy1-rgb.github.io"
         },
         {
             title: "My Coffee World",
             category: "Web Development",
             filterId: "web-development",
-            description: "An interactive coffee information website with a modern and responsive interface.",
-            technologies: ["HTML", "CSS", "JavaScript"],
+            description: "My Coffee World is a static informational website dedicated to coffee enthusiasts and learners who want to explore the fascinating world of coffee. Built using HTML, CSS, and JavaScript, the project focuses on delivering an engaging and user-friendly experience through a clean and responsive design.",
+            technologies: ["HTML", "CSS", "JavaScript", "Python"],
             image: "assets/projects/coffee-world.png",
-            liveLink: "#",
-            githubLink: "#"
+            liveLink: "https://my-coffee-world.onrender.com/",
+            githubLink: "https://github.com/sivanesansamy1-rgb/My-Coffee-World"
         },
         {
             title: "Jewellery E-Commerce Website",
             category: "Web Development",
             filterId: "web-development",
-            description: "A modern responsive jewellery shopping website.",
-            technologies: ["HTML", "CSS", "JavaScript"],
+            description: "A complete jewellery e-commerce website built to the project spec: a customer storefront (browsing, cart, checkout, orders, wishlist, reviews) and a separate, secured admin dashboard (products, categories, orders, customers, reviews, coupons, returns, analytics) — backed by a Node.js/Express/MongoDB REST API with JWT authentication and role-based access control.",
+            technologies: ["HTML", "CSS", "JavaScript", "Python", "Mongodb"],
             image: "assets/projects/jewellery-ecommerce.png",
-            liveLink: "#",
-            githubLink: "#"
+            liveLink: "https://ratna-jewellery-1.onrender.com",
+            githubLink: "https://github.com/sivanesansamy1-rgb/ratna-jewellery"
         },
         {
             title: "Wine Quality Grouping",
-            category: "Machine Learning",
-            filterId: "machine-learning",
-            description: "A machine learning project focused on grouping and analyzing wine quality data.",
-            technologies: ["Python", "Machine Learning", "Data Analysis"],
+            category: "AI/ML",
+            filterId: "ai-ml",
+            description: "Technologies: Python Grouped wine samples using 1 hierarchical clustering technique based on feature similarity. Compared cluster quality using silhouette score for all generated groups. Processed dataset in one automated execution flow instead of manual grouping.",
+            technologies: ["Python", "hierarchical clustering technique"],
             image: "assets/projects/wine-quality.jpg",
             liveLink: "#",
-            githubLink: "#"
+            githubLink: "https://github.com/sivanesansamy1-rgb/Wine-Quality-Grouping"
         },
         {
             title: "Text-Similarity-Finder",
             category: "AI/ML",
             filterId: "ai-ml",
-            description: "Technologies: Python, scikit-learn, NumPy Converted each input document into TF-IDF vectors for similarity analysis. Calculated pairwise cosine similarity scores between userprovided text inputs.",
+            description: "Technologies: Python, scikit-learn, NumPy Converted each input document into TF-IDF vectors for similarity analysis. Calculated pairwise cosine similarity scores between userprovided text inputs. Identified the highest similarity score per comparison to rank related documents. Reduced manual text comparison to single-step program execution.",
             technologies: ["Python", "scikit-learn", "NumPy", "TF-IDF vectors"],
             image: "assets/projects/text-similarity-finder.png",
             liveLink: "#",
@@ -427,6 +427,16 @@ document.addEventListener('DOMContentLoaded', () => {
             image: "assets/projects/machine-generated-content-detection.jpg",
             liveLink: "#",
             githubLink: "https://github.com/sivanesansamy1-rgb/Macine-Generated-Content-Detection-"
+        },
+        {
+            title: "E-Mart Website",
+            category: "Web Development",
+            filterId: "web-development",
+            description: "A complete online shop built with plain HTML/CSS/JavaScript on the front end and Node.js + Express + MongoDB on the back end. It has an original brand (\"E-Mart\"), a design system, a customer storefront, a protected admin dashboard, Razorpay (test mode) payments and a server-side order/inventory workflow.",
+            technologies: ["HTML", "CSS", "JavaScript", "Mongo DB"],
+            image: "/api/project-image/6b2a868aa2614c361e60508a",
+            liveLink: "https://e-mart-website-1.onrender.com/",
+            githubLink: "https://github.com/sivanesansamy1-rgb/E-Mart-website"
         }
     ];
 
@@ -732,13 +742,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    async function fetchBackendData() {
+    async function fetchBackendData(retryCount = 0) {
         const API_URL = `${BACKEND_ORIGIN}/api`;
+        let backendReached = false;
 
         try {
             // Fetch Profile
             const profileRes = await fetch(`${API_URL}/profile`);
             if (profileRes.ok) {
+                backendReached = true;
                 const profile = await profileRes.json();
                 if (profile && profile.name) {
                     const nameEls = document.querySelectorAll('.hero-content h1, .profile-info h3');
@@ -881,6 +893,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (error) {
             console.log('Backend not available, using fallback static data.');
+        }
+
+        if (!backendReached && retryCount < 2) {
+            const delayMs = (retryCount + 1) * 5000;
+            setTimeout(() => fetchBackendData(retryCount + 1), delayMs);
         }
     }
 
